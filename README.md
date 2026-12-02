@@ -63,3 +63,31 @@ npx ng test --watch=false
 tela de agendamento, meus agendamentos, guards, interceptor e AuthService.
 
 Com cobertura: `npx ng test --watch=false --coverage` (relatorio em `coverage/lojacarro-web/index.html`).
+
+## Testes no navegador com Selenium
+
+Na pasta `e2e` tem testes que abrem o **Firefox de verdade** e clicam nas telas sozinhos (Java 17, JUnit 5 e Selenium).
+Eles contam a historia do sistema, em ordem:
+
+1. visitante entra no catalogo sem login
+2. login com senha errada mostra a mensagem
+3. cliente tenta abrir o painel do admin e e mandado de volta
+4. admin tenta salvar veiculo sem foto e o sistema nao deixa
+5. admin cadastra veiculo com foto
+6. cliente agenda test drive num horario livre
+7. cliente cancela o test drive e o horario fica livre
+8. admin desativa o veiculo e ele some do catalogo
+
+Antes, o sistema tem que estar rodando (`docker compose up` no repositorio `lojacarro`) com os usuarios do
+`banco/script-teste.sql`. Depois, num terminal (do VS Code ou do Mac):
+
+```bash
+cd e2e
+./mvnw test
+```
+
+Precisa do Firefox instalado. O Selenium baixa sozinho o driver dele (geckodriver) na primeira vez.
+
+- Mais rapido: `./mvnw test -Dpausa=200` (a pausa entre os cliques e em milissegundos, o padrao e 700)
+- Sem abrir a janela: `./mvnw test -DsemTela=true`
+- Outro endereco do front: `./mvnw test -Dsite=http://endereco-da-aws`
