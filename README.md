@@ -23,6 +23,10 @@ No Docker o nginx faz o mesmo papel (`nginx.conf`). Para subir tudo junto use o 
 
 Para gerar a versao de producao: `npx ng build` (sai em `dist/lojacarro-web/browser`).
 
+Na versao de producao o front chama a API no mesmo endereco em que esta aberto, na porta 8080 (no `ng serve` ele usa
+o proxy `/api`). As rotas usam `#` (`/#/veiculos`), entao qualquer servidor de arquivos serve o front sem configuracao,
+por exemplo `python3 -m http.server 4200` dentro da pasta.
+
 ## Telas
 
 | Rota | Tela | Quem acessa |

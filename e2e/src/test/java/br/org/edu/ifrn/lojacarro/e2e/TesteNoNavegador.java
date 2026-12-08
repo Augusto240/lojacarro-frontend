@@ -39,7 +39,7 @@ public abstract class TesteNoNavegador {
     }
 
     protected void abrir(String caminho) {
-        navegador.get(SITE + caminho);
+        navegador.get(SITE + "/#" + caminho);
         pausa();
     }
 
